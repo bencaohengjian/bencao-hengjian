@@ -285,6 +285,7 @@
     if (sfx === 'Z202Z') return ['zys202_zy']
     if (sfx === 'Z202S') return ['zys202_sj']
     if (sfx === 'K703') return ['ky703_yx', 'ky703_yl', 'ky703_fxhx']
+    if (sfx === 'ZN') return ['zynk']
     var mp = { Y: 'yaoli', P: 'paozhi', J: 'jianding', Z: 'zhiwu', X: 'jiepou', H: 'zhx' }
     var arr = sfx.split('').map(function (c) { return mp[c] }).filter(Boolean)
     return arr
@@ -319,7 +320,7 @@
     var all = ['yaoli', 'paozhi', 'jianding', 'zhiwu', 'jiepou', 'zhx', 'fangji']
     var nm = { yaoli: '中药药理学', paozhi: '中药炮制学', jianding: '中药鉴定学', zhiwu: '药用植物学', jiepou: '人体解剖生理学', zhx: '中药化学',
       ky703_yx: '中药学', ky703_yl: '中药药理学', ky703_fxhx: '分析化学', fangji: '方剂学',
-      zys202_jc: '基础知识', zys202_xg: '相关专业知识', zys202_zy: '专业知识', zys202_sj: '专业实践能力' }
+      zys202_jc: '基础知识', zys202_xg: '相关专业知识', zys202_zy: '专业知识', zys202_sj: '专业实践能力', zynk: '中医内科学' }
     if (plan === 'all' || (Array.isArray(plan) && all.every(function (x) { return plan.indexOf(x) >= 0 }))) return '全科'
     if (Array.isArray(plan) && plan.length === 3 && plan.indexOf('ky703_yx') >= 0 && plan.indexOf('ky703_yl') >= 0 && plan.indexOf('ky703_fxhx') >= 0) return '考研 703 三科'
     if (Array.isArray(plan) && plan.length === 4 && plan.every(function (x) { return /^zys202_/.test(x) })) return '中药师202 四科'
